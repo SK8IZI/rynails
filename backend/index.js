@@ -131,15 +131,15 @@ app.post('/api/bookings', upload.array('photos', 6), async (req, res) => {
 
     // Сообщение владельцу
     const text =
-      `🌸 Новая запись\n` +
-      `Услуга: ${data.serviceTitle || data.service}\n` +
-      `Дата: ${date} в ${time}\n` +
-      `Имя: ${name.trim()}\n` +
-      `Телефон: ${phone}\n` +
-      `TG: ${data.username || '—'}\n` +
-      `Комментарий: ${data.comment || '—'}\n` +
-      `Итого: ${data.price}₽` +
-      (photoUrls.length ? `\nФото: ${photoUrls.join('\n')}` : '');
+  `🌸 Новая запись\n` +
+  `Услуга: ${data.serviceTitle || data.service}\n` +
+  `Дата: ${formatDateTime(date, time)}\n` +
+  `Имя: ${name.trim()}\n` +
+  `Телефон: ${phone}\n` +
+  `TG: ${data.username || '—'}\n` +
+  `Комментарий: ${data.comment || '—'}\n` +
+  `Итого: ${data.price}₽` +
+  (photoUrls.length ? `\nФото: ${photoUrls.join('\n')}` : '');
 
     await bot.sendMessage(OWNER_ID, text, {
       reply_markup: {
