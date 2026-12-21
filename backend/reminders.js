@@ -1,7 +1,7 @@
 import cron from 'node-cron';
 import { supabase } from './supabase.js';
 import { bot } from './bot.js';
-
+import { formatDateTime } from './formatDate.js';
 // Каждый день в 12:00 МСК — напоминание на завтра
 cron.schedule('0 12 * * *', async () => {
   try {
@@ -19,9 +19,9 @@ cron.schedule('0 12 * * *', async () => {
     for (const b of data || []) {
       if (!b.telegram_id) continue;
       await bot.sendMessage(
-        b.telegram_id,
-        `⏰ Напоминаем: завтра, ${b.date} в ${b.time}, вы записаны в RyNails (${b.service_title || b.service}).`
-      ).catch(() => {});
+      b.telegram_id,
+      `⏰ Напоминаем: завтра, ${formatDateTime(b.date, b.time)}, вы записаны в RyNails (${b.service_title || b.service}).`
+    ).catch(() => {});
     }
     console.log(`reminders sent: ${(data || []).length} for ${iso}`);
   } catch (e) {
