@@ -31,3 +31,6 @@ create index if not exists bookings_status_idx on public.bookings (status);
 -- Права (сервисный ключ всё равно обходит RLS, но оставим явно)
 alter table public.bookings enable row level security;
 -- Политики не создаём: доступ только через service_role на сервере.
+-- Гранты для серверного ключа
+grant usage on schema public to service_role;
+grant select, insert, update, delete on public.bookings to service_role;
