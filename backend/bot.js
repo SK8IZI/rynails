@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import TelegramBot from 'node-telegram-bot-api';
 import { supabase } from './supabase.js';
+import { formatDateTime } from './formatDate.js';
 
 export const bot = new TelegramBot(process.env.BOT_TOKEN, { polling: true });
 export const OWNER_ID = Number(process.env.OWNER_ID);
@@ -31,10 +32,10 @@ bot.on('callback_query', async (q) => {
       .single();
 
     if (booking?.telegram_id) {
-      const text = status === 'confirmed'
-        ? `✅ Ваша запись на ${booking.date} в ${booking.time} подтверждена. Ждём вас в RyNails!`
-        : `❌ К сожалению, запись на ${booking.date} в ${booking.time} отменена. Выберите другое время в приложении.`;
-      bot.sendMessage(booking.telegram_id, text).catch(() => {});
+const when = formatDateTime(booking.date, booking.time);
+const text = status === 'confirmed'
+  ? `✅ Ваша запись на ${when} подтверждена. Ждём вас в RyNails!`
+  : `❌ К сожалению, запись на ${when} отменена. Выберите другое время в приложении.`;
     }
 
     await bot.answerCallbackQuery(q.id, {
